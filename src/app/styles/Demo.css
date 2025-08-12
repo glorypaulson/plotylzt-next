@@ -1,0 +1,73 @@
+.pin-section {
+  position: relative;
+  height: 700vh; /* 6 steps + buffer */
+  overflow: visible;
+}
+
+.fixed-image {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.steps-wrapper {
+  position: relative;
+  z-index: 1;
+  margin-top: 100vh;
+}
+
+.step-item {
+  font-size: 2rem;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+   .demo {
+        /* background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%); */
+        color: #ffffff;
+        /* padding: 70px 0; */
+        /* padding-top: 50px; */
+    }
+     .demo::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        /* background: radial-gradient(
+                circle at 20% 20%,
+                rgba(255, 193, 7, 0.1) 0%,
+                transparent 50%
+            ),
+            radial-gradient(
+                circle at 80% 80%,
+                rgba(255, 235, 59, 0.1) 0%,
+                transparent 50%
+            ),
+            radial-gradient(
+                circle at 40% 60%,
+                rgba(255, 152, 0, 0.05) 0%,
+                transparent 50%
+            ); */
+        pointer-events: none;
+    }
+
+
+        .image-card {
+        text-align: center;
+        padding: 40px 40px;
+        background: linear-gradient(
+            135deg,
+            rgba(255, 193, 7, 0.1) 0%,
+            rgba(255, 235, 59, 0.1) 100%
+        );
+        border: 1px solid rgba(255, 193, 7, 0.2);
+        border-radius: 24px;
+        backdrop-filter: blur(10px);
+    }

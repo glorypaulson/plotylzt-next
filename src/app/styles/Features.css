@@ -1,0 +1,125 @@
+/* Make sure the features section is transparent to show video behind */
+.features {
+    /* Remove the background gradient to show video */
+    color: #ffffff;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Optional: Add subtle overlay if video is too bright */
+.features::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Ensure cards are above the overlay */
+.features > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* Enhanced glass card styles for video background */
+.video-glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px) saturate(180%) brightness(110%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%) brightness(110%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+.video-glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.3), 
+        transparent
+    );
+    opacity: 0.8;
+}
+
+.video-glass-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(25px) saturate(200%) brightness(120%);
+    -webkit-backdrop-filter: blur(25px) saturate(200%) brightness(120%);
+    box-shadow: 
+        0 12px 40px rgba(0, 0, 0, 0.3),
+        inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    transform: translateY(-8px) scale(1.02);
+}
+
+/* Icon container glass effect for video background */
+.video-glass-icon {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px) saturate(150%);
+    -webkit-backdrop-filter: blur(15px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 
+        0 4px 16px rgba(0, 0, 0, 0.1),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.video-glass-icon:hover {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 
+        0 6px 20px rgba(0, 0, 0, 0.15),
+        inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+/* Ensure proper stacking context */
+.features-grid {
+    position: relative;
+    z-index: 10;
+}
+
+/* Additional enhancements for better glass effect on video */
+@supports (backdrop-filter: blur(1px)) {
+    .video-glass-card {
+        background: rgba(255, 255, 255, 0.02);
+    }
+    
+    .video-glass-card:hover {
+        background: rgba(255, 255, 255, 0.06);
+    }
+}
+
+/* Fallback for browsers that don't support backdrop-filter */
+@supports not (backdrop-filter: blur(1px)) {
+    .video-glass-card {
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .video-glass-card:hover {
+        background: rgba(255, 255, 255, 0.25);
+    }
+}
+
+/* Enhance text readability on glass */
+.glass-text {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.glass-text-title {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
